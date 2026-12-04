@@ -1,0 +1,115 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Pinyon Script', cursive;
+  --color-operator: #17402f;
+  --color-gold: #d4af63;
+  --color-cream: #f3ead7;
+  --color-night: #0e1512;
+  --color-canvas: #0e1512;
+  --color-panel: #13261d;
+  --color-panel-2: #17402f;
+  --color-line: rgba(243, 234, 215, 0.12);
+  --color-muted: rgba(243, 234, 215, 0.62);
+  --color-ink: #f3ead7;
+  --color-accent: #d4af63;
+  --color-accent-2: #e4c88a;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-cream);
+    background: var(--color-night);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-script {
+    font-family: var(--font-script);
+  }
+
+  .board-glow {
+    background:
+      radial-gradient(900px 480px at 8% -8%, rgba(23, 64, 47, 0.95), transparent 58%),
+      radial-gradient(700px 420px at 100% 0%, rgba(212, 175, 99, 0.12), transparent 52%),
+      var(--color-night);
+  }
+
+  .grid-fade {
+    background-image:
+      linear-gradient(to right, transparent 63px, rgba(243, 234, 215, 0.04) 64px),
+      linear-gradient(to bottom, transparent 63px, rgba(243, 234, 215, 0.04) 64px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at 40% 18%, #000 8%, transparent 72%);
+  }
+
+  .blur-lock {
+    filter: blur(9px);
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .headline {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .offer-frost {
+    isolation: isolate;
+  }
+
+  .offer-shimmer {
+    background: linear-gradient(
+      110deg,
+      transparent 20%,
+      rgba(212, 175, 99, 0.12) 45%,
+      transparent 70%
+    );
+    background-size: 200% 100%;
+    animation: offer-shimmer 2.8s ease-in-out infinite;
+  }
+
+  @keyframes offer-shimmer {
+    0% {
+      background-position: 120% 0;
+    }
+    100% {
+      background-position: -40% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .offer-shimmer {
+      animation: none;
+    }
+  }
+}
