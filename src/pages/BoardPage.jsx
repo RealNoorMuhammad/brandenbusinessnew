@@ -15,7 +15,6 @@ export default function BoardPage() {
   const [unlocked, setUnlocked] = useState(() => hasAccess())
   const [search, setSearch] = useState('')
   const [sort, setSort] = useState('match')
-  const [roles, setRoles] = useState([])
   const [offerTypes, setOfferTypes] = useState([])
   const [experiences, setExperiences] = useState([])
   const [selected, setSelected] = useState(null)
@@ -23,9 +22,6 @@ export default function BoardPage() {
 
   const filtered = useMemo(() => {
     let next = offers.filter((offer) => {
-      if (roles.length && !roles.some((role) => offer.roles.includes(role))) {
-        return false
-      }
       if (offerTypes.length && !offerTypes.includes(offer.offerType)) {
         return false
       }
@@ -47,11 +43,10 @@ export default function BoardPage() {
     })
 
     return next
-  }, [search, sort, roles, offerTypes, experiences])
+  }, [search, sort, offerTypes, experiences])
 
   function clearSearchAndFilters() {
     setSearch('')
-    setRoles([])
     setOfferTypes([])
     setExperiences([])
   }
@@ -128,8 +123,6 @@ export default function BoardPage() {
         setSearch={setSearch}
         sort={sort}
         setSort={setSort}
-        roles={roles}
-        setRoles={setRoles}
         offerTypes={offerTypes}
         setOfferTypes={setOfferTypes}
         experiences={experiences}
@@ -146,11 +139,11 @@ export default function BoardPage() {
               Opportunity board
             </p>
             <h1 className="headline mt-1.5 text-[1.7rem] leading-[1.1] text-[var(--color-cream)] sm:mt-2 sm:text-4xl lg:text-[2.75rem]">
-              Find your next app or coaching offer
+              Find your next UGC Operator role
             </h1>
             <p className="mt-2 hidden max-w-xl text-sm leading-relaxed text-[var(--color-muted)] sm:mt-3 sm:block">
-              Training & placing top Brand Operators across SaaS, info offers &
-              brands. Public preview keeps contacts locked until webinar opt-in.
+              UGC Operator roles only — pay up front, Tranchi-style. Public
+              preview keeps opportunity details locked until webinar opt-in.
             </p>
           </div>
           <div className="hidden shrink-0 items-center gap-4 text-xs text-[var(--color-muted)] lg:flex">

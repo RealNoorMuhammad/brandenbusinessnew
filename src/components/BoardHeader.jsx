@@ -12,11 +12,7 @@ import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import SortMenu from '@/components/SortMenu'
 import { cn } from '@/lib/utils'
-import {
-  EXPERIENCE_FILTERS,
-  OFFER_TYPE_FILTERS,
-  ROLE_FILTERS,
-} from '@/data/offers'
+import { EXPERIENCE_FILTERS, OFFER_TYPE_FILTERS } from '@/data/offers'
 
 function Chip({ active, children, onClick }) {
   return (
@@ -56,8 +52,6 @@ export default function BoardHeader({
   setSearch,
   sort,
   setSort,
-  roles,
-  setRoles,
   offerTypes,
   setOfferTypes,
   experiences,
@@ -67,7 +61,7 @@ export default function BoardHeader({
   onResetAccess,
 }) {
   const [filtersOpen, setFiltersOpen] = useState(false)
-  const activeFilterCount = roles.length + offerTypes.length + experiences.length
+  const activeFilterCount = offerTypes.length + experiences.length
 
   function toggle(list, value, setter) {
     setter(
@@ -80,7 +74,6 @@ export default function BoardHeader({
   return (
     <header className="board-header sticky top-0 z-30 border-b border-[var(--color-cream)]/10 bg-[var(--color-night)]/92 backdrop-blur-xl">
       <div className="mx-auto w-full max-w-7xl px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
-        {/* Brand + actions */}
         <div className="flex items-center justify-between gap-4">
           <div className="min-w-0">
             <div className="flex items-baseline gap-x-1.5 sm:gap-x-2">
@@ -138,7 +131,6 @@ export default function BoardHeader({
           </div>
         </div>
 
-        {/* Desktop control deck */}
         <div className="mt-4 hidden lg:block">
           <div className="rounded-2xl border border-[var(--color-gold)]/15 bg-gradient-to-br from-[var(--color-panel)]/90 via-[var(--color-operator)]/35 to-[var(--color-night)]/80 p-4 shadow-[0_18px_50px_rgba(0,0,0,0.28)] ring-1 ring-[var(--color-cream)]/[0.04]">
             <div className="flex items-center gap-3">
@@ -147,7 +139,7 @@ export default function BoardHeader({
                 <Input
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
-                  placeholder="Search apps, coaching, roles..."
+                  placeholder="Search apps, coaching, niches..."
                   className="h-11 rounded-full border-[var(--color-cream)]/10 bg-[var(--color-night)]/55 pl-10 pr-4 shadow-inner focus-visible:border-[var(--color-gold)]/45"
                 />
               </div>
@@ -163,16 +155,10 @@ export default function BoardHeader({
             </div>
 
             <div className="mt-3.5 space-y-2.5 border-t border-[var(--color-cream)]/8 pt-3.5">
-              <ChipRow label="Roles">
-                {ROLE_FILTERS.map((role) => (
-                  <Chip
-                    key={role}
-                    active={roles.includes(role)}
-                    onClick={() => toggle(roles, role, setRoles)}
-                  >
-                    {role}
-                  </Chip>
-                ))}
+              <ChipRow label="Role">
+                <span className="inline-flex shrink-0 items-center rounded-full border border-[var(--color-gold)]/55 bg-[var(--color-gold)]/15 px-3 py-1.5 text-xs font-medium text-[var(--color-gold)] shadow-[0_0_0_1px_rgba(212,175,99,0.12)]">
+                  UGC Operator
+                </span>
               </ChipRow>
               <ChipRow label="Type">
                 {OFFER_TYPE_FILTERS.map((type) => (
@@ -198,16 +184,21 @@ export default function BoardHeader({
           </div>
         </div>
 
-        {/* Mobile / tablet controls */}
         <div className="mt-3 flex flex-col gap-2.5 lg:hidden">
           <div className="relative min-w-0">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-muted)]" />
             <Input
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search apps, coaching, roles..."
+              placeholder="Search apps, coaching, niches..."
               className="h-11 rounded-full pl-9 sm:h-10"
             />
+          </div>
+
+          <div className="flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <span className="inline-flex shrink-0 items-center rounded-full border border-[var(--color-gold)]/55 bg-[var(--color-gold)]/15 px-3 py-1.5 text-xs font-medium text-[var(--color-gold)]">
+              UGC Operator
+            </span>
           </div>
 
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:grid-cols-[minmax(0,1fr)_auto_auto]">
@@ -251,17 +242,6 @@ export default function BoardHeader({
               filtersOpen ? 'flex' : 'hidden',
             )}
           >
-            <ChipRow>
-              {ROLE_FILTERS.map((role) => (
-                <Chip
-                  key={role}
-                  active={roles.includes(role)}
-                  onClick={() => toggle(roles, role, setRoles)}
-                >
-                  {role}
-                </Chip>
-              ))}
-            </ChipRow>
             <ChipRow>
               {OFFER_TYPE_FILTERS.map((type) => (
                 <Chip
