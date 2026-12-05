@@ -142,8 +142,8 @@ export default function BoardPage() {
               Find your next UGC Operator role
             </h1>
             <p className="mt-2 hidden max-w-xl text-sm leading-relaxed text-[var(--color-muted)] sm:mt-3 sm:block">
-              UGC Operator roles only — pay up front, Tranchi-style. Public
-              preview keeps opportunity details locked until webinar opt-in.
+              Apps & coaching offers for UGC Operators. Public preview blurs
+              details — webinar opt-in unlocks the full board in this browser.
             </p>
           </div>
           <div className="hidden shrink-0 items-center gap-4 text-xs text-[var(--color-muted)] lg:flex">

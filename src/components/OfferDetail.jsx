@@ -62,8 +62,8 @@ function WebinarGate({ onUnlock }) {
         Unlock this opportunity
       </p>
       <p className="mt-2 text-sm text-[var(--color-muted)]">
-        Public preview is blurred like Tranchi. Join the webinar opt-in to see
-        contacts, compensation details, and apply.
+        Public preview is blurred like Tranchi. Opt in for the webinar to see
+        contacts, full compensation, and apply.
       </p>
       <form onSubmit={handleSubmit} className="mt-4 grid gap-3">
         <label className="grid gap-1.5 text-xs uppercase tracking-[0.14em] text-[var(--color-muted)]">
@@ -107,7 +107,7 @@ export default function OfferDetail({
 }) {
   if (!offer) return null
 
-  const accent = roleAccent[offer.roleFamily]
+  const accent = roleAccent[offer.roleFamily] || roleAccent.operator
 
   function guard(event) {
     if (!locked) return
@@ -148,15 +148,19 @@ export default function OfferDetail({
           )}
 
           <SheetHeader className="border-b border-[var(--color-cream)]/10">
-            <SheetTitle>
+            <SheetTitle className="font-display text-2xl font-semibold tracking-tight text-[var(--color-cream)] normal-case">
               <Gate locked={locked}>{offer.offerName}</Gate>
             </SheetTitle>
             <SheetDescription>
               <Gate locked={locked}>{offer.contact}</Gate>
             </SheetDescription>
             <div className="mt-3 flex flex-wrap gap-2">
-              <Badge className={cn('border', accent.chip)}>{offer.experience}</Badge>
-              <Badge variant="outline">{offer.hours}</Badge>
+              <Badge className="border border-sky-500/35 bg-sky-500/15 text-sky-200">
+                {offer.experience}
+              </Badge>
+              <Badge className="border border-indigo-500/35 bg-indigo-500/15 text-indigo-200">
+                {offer.hours}
+              </Badge>
               <Badge className="border border-emerald-500/35 bg-emerald-500/10 text-emerald-300">
                 {offer.commitment}
               </Badge>
@@ -168,19 +172,19 @@ export default function OfferDetail({
           <div
             className={cn(
               'flex flex-1 flex-col gap-5 p-5',
-              locked && 'pointer-events-none select-none opacity-90',
+              locked && 'pointer-events-none select-none',
             )}
           >
             <div>
               <MetaLabel>Compensation</MetaLabel>
-              <div className="mt-2 flex items-center justify-between gap-3 rounded-xl border border-[var(--color-cream)]/10 bg-black/20 px-4 py-3">
-                <span className={cn('font-medium', accent.text)}>
+              <div className="mt-2 flex items-center justify-between gap-3 rounded-xl border border-[var(--color-cream)]/10 bg-black/20 px-4 py-3.5">
+                <span className={cn('text-sm font-medium', accent.text)}>
                   {offer.roles[0]}
                 </span>
-                <span className="font-display text-lg font-semibold text-[var(--color-cream)]">
+                <span className="text-right font-display text-xl font-semibold leading-none text-[var(--color-cream)]">
                   <Gate locked={locked}>
                     Up to {offer.payLabel}
-                    <span className="ml-1 text-xs font-normal text-[var(--color-muted)]">
+                    <span className="ml-1 font-sans text-xs font-normal text-[var(--color-muted)]">
                       {offer.payNote}
                     </span>
                   </Gate>
@@ -234,7 +238,6 @@ export default function OfferDetail({
               type="button"
               className="w-full"
               size="lg"
-              onClick={locked ? undefined : undefined}
               disabled={locked}
             >
               {locked ? 'Locked — unlock above' : 'Apply Now'}
