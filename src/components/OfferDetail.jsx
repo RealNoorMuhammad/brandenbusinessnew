@@ -21,7 +21,6 @@ import { Input } from '@/components/ui/input'
 import { Separator } from '@/components/ui/separator'
 import { cn } from '@/lib/utils'
 import { roleAccent } from '@/data/offers'
-import { openWebinarSignup, WEBINAR_REGISTER_URL } from '@/lib/webinar'
 
 function MetaLabel({ children }) {
   return (
@@ -86,30 +85,10 @@ function WebinarGate({ onUnlock, locked }) {
         Sign up to join
       </p>
       <p className="mt-2 text-sm text-[var(--color-muted)]">
-        Register on Zoom for the live class webinar. After you sign up, unlock
-        the board below to see full opportunity details.
+        More info opens the live class webinar signup. Save your seat to unlock
+        full opportunity details and apply.
       </p>
-      <Button
-        type="button"
-        className="mt-4 w-full"
-        size="lg"
-        onClick={openWebinarSignup}
-      >
-        Join live class on Zoom
-        <ExternalLink className="h-4 w-4" />
-      </Button>
-      <a
-        href={WEBINAR_REGISTER_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-2 block truncate text-center text-[11px] text-[var(--color-gold)]/80 hover:underline"
-      >
-        Open Zoom registration
-      </a>
-      <form onSubmit={handleSubmit} className="mt-5 grid gap-3 border-t border-[var(--color-cream)]/10 pt-4">
-        <p className="text-xs text-[var(--color-muted)]">
-          Already registered? Unlock this board:
-        </p>
+      <form onSubmit={handleSubmit} className="mt-4 grid gap-3">
         <label className="grid gap-1.5 text-xs uppercase tracking-[0.14em] text-[var(--color-muted)]">
           Name
           <Input
@@ -131,9 +110,12 @@ function WebinarGate({ onUnlock, locked }) {
             autoComplete="email"
           />
         </label>
-        <Button type="submit" variant="secondary" className="w-full" disabled={submitting}>
-          {submitting ? 'Unlocking…' : 'I’ve registered — unlock board'}
+        <Button type="submit" className="w-full" disabled={submitting}>
+          {submitting ? 'Saving seat…' : 'Join live class webinar'}
         </Button>
+        <p className="text-center text-[11px] text-[var(--color-muted)]">
+          Demo only — seat is saved in this browser.
+        </p>
       </form>
     </div>
   )
@@ -277,9 +259,13 @@ export default function OfferDetail({
               type="button"
               className="w-full"
               size="lg"
-              onClick={openWebinarSignup}
+              onClick={() => {
+                document
+                  .getElementById('live-class-signup')
+                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              }}
             >
-              Join live class on Zoom
+              {locked ? 'Join live class webinar' : 'Open live class signup'}
               <ExternalLink className="h-4 w-4" />
             </Button>
           </div>

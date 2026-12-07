@@ -7,7 +7,6 @@ import OfferDetail from '@/components/OfferDetail'
 import SiteFooter from '@/components/SiteFooter'
 import { offers } from '@/data/offers'
 import { grantAccess, hasAccess, resetAccess } from '@/lib/access'
-import { openWebinarSignup } from '@/lib/webinar'
 import { offerMatchesQuery } from '@/lib/searchOffers'
 import { Button } from '@/components/ui/button'
 
@@ -94,8 +93,6 @@ export default function BoardPage() {
   }, [unlocked])
 
   function handleOpen(offer) {
-    // Branden: More info → live class Zoom webinar signup
-    openWebinarSignup()
     setSelected(offer)
     setDetailOpen(true)
   }
