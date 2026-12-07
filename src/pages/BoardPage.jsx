@@ -7,6 +7,7 @@ import OfferDetail from '@/components/OfferDetail'
 import SiteFooter from '@/components/SiteFooter'
 import { offers } from '@/data/offers'
 import { grantAccess, hasAccess, resetAccess } from '@/lib/access'
+import { openWebinarSignup } from '@/lib/webinar'
 import { offerMatchesQuery } from '@/lib/searchOffers'
 import { Button } from '@/components/ui/button'
 
@@ -93,6 +94,8 @@ export default function BoardPage() {
   }, [unlocked])
 
   function handleOpen(offer) {
+    // Branden: More info → live class Zoom webinar signup
+    openWebinarSignup()
     setSelected(offer)
     setDetailOpen(true)
   }
@@ -142,8 +145,8 @@ export default function BoardPage() {
               Find your next UGC Operator role
             </h1>
             <p className="mt-2 hidden max-w-xl text-sm leading-relaxed text-[var(--color-muted)] sm:mt-3 sm:block">
-              Apps & coaching offers for UGC Operators. Public preview blurs
-              details — webinar opt-in unlocks the full board in this browser.
+              Apps & coaching offers for UGC Operators. Click More info to join
+              the live class webinar signup and unlock full details.
             </p>
           </div>
           <div className="hidden shrink-0 items-center gap-4 text-xs text-[var(--color-muted)] lg:flex">

@@ -21,6 +21,7 @@ import { Input } from '@/components/ui/input'
 import { Separator } from '@/components/ui/separator'
 import { cn } from '@/lib/utils'
 import { roleAccent } from '@/data/offers'
+import { openWebinarSignup, WEBINAR_REGISTER_URL } from '@/lib/webinar'
 
 function MetaLabel({ children }) {
   return (
@@ -38,34 +39,77 @@ function Gate({ locked, children, className }) {
   )
 }
 
-function WebinarGate({ onUnlock }) {
+function WebinarGate({ onUnlock, locked }) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [joined, setJoined] = useState(!locked)
 
   function handleSubmit(event) {
     event.preventDefault()
     setSubmitting(true)
     window.setTimeout(() => {
       onUnlock({ name, email })
+      setJoined(true)
       setSubmitting(false)
     }, 400)
   }
 
+  if (joined && !locked) {
+    return (
+      <div className="rounded-2xl border border-[var(--color-gold)]/30 bg-[var(--color-gold)]/10 p-5">
+        <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[var(--color-gold)]/30 bg-[var(--color-gold)]/10 px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-[var(--color-gold)]">
+          <Sparkles className="h-3.5 w-3.5" />
+          Live class
+        </div>
+        <p className="headline text-xl text-[var(--color-cream)]">
+          You&apos;re signed up
+        </p>
+        <p className="mt-2 text-sm text-[var(--color-muted)]">
+          Seat saved for the live class webinar. Full opportunity details are
+          unlocked below.
+        </p>
+      </div>
+    )
+  }
+
   return (
-    <div className="rounded-2xl border border-[var(--color-gold)]/30 bg-[var(--color-night)]/95 p-5 shadow-2xl backdrop-blur-md">
+    <div
+      id="live-class-signup"
+      className="rounded-2xl border border-[var(--color-gold)]/30 bg-[var(--color-night)]/95 p-5 shadow-2xl backdrop-blur-md"
+    >
       <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--color-gold)]/30 bg-[var(--color-gold)]/10 px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-[var(--color-gold)]">
         <Sparkles className="h-3.5 w-3.5" />
-        Free webinar
+        Live class webinar
       </div>
       <p className="headline text-xl text-[var(--color-cream)]">
-        Unlock this opportunity
+        Sign up to join
       </p>
       <p className="mt-2 text-sm text-[var(--color-muted)]">
-        Public preview is blurred like Tranchi. Opt in for the webinar to see
-        contacts, full compensation, and apply.
+        Register on Zoom for the live class webinar. After you sign up, unlock
+        the board below to see full opportunity details.
       </p>
-      <form onSubmit={handleSubmit} className="mt-4 grid gap-3">
+      <Button
+        type="button"
+        className="mt-4 w-full"
+        size="lg"
+        onClick={openWebinarSignup}
+      >
+        Join live class on Zoom
+        <ExternalLink className="h-4 w-4" />
+      </Button>
+      <a
+        href={WEBINAR_REGISTER_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-2 block truncate text-center text-[11px] text-[var(--color-gold)]/80 hover:underline"
+      >
+        Open Zoom registration
+      </a>
+      <form onSubmit={handleSubmit} className="mt-5 grid gap-3 border-t border-[var(--color-cream)]/10 pt-4">
+        <p className="text-xs text-[var(--color-muted)]">
+          Already registered? Unlock this board:
+        </p>
         <label className="grid gap-1.5 text-xs uppercase tracking-[0.14em] text-[var(--color-muted)]">
           Name
           <Input
@@ -87,12 +131,9 @@ function WebinarGate({ onUnlock }) {
             autoComplete="email"
           />
         </label>
-        <Button type="submit" className="w-full" disabled={submitting}>
-          {submitting ? 'Unlocking…' : 'Save my seat & unlock'}
+        <Button type="submit" variant="secondary" className="w-full" disabled={submitting}>
+          {submitting ? 'Unlocking…' : 'I’ve registered — unlock board'}
         </Button>
-        <p className="text-center text-[11px] text-[var(--color-muted)]">
-          Demo only — access is saved in this browser.
-        </p>
       </form>
     </div>
   )
@@ -141,11 +182,9 @@ export default function OfferDetail({
             </div>
           </div>
 
-          {locked && (
-            <div className="relative z-30 border-b border-[var(--color-gold)]/20 bg-[var(--color-night)]/40 px-3 py-3 sm:px-5 sm:py-4">
-              <WebinarGate onUnlock={onUnlock} />
-            </div>
-          )}
+          <div className="relative z-30 border-b border-[var(--color-gold)]/20 bg-[var(--color-night)]/40 px-3 py-3 sm:px-5 sm:py-4">
+            <WebinarGate locked={locked} onUnlock={onUnlock} />
+          </div>
 
           <SheetHeader className="border-b border-[var(--color-cream)]/10">
             <SheetTitle className="font-display text-2xl font-semibold tracking-tight text-[var(--color-cream)] normal-case">
@@ -238,9 +277,9 @@ export default function OfferDetail({
               type="button"
               className="w-full"
               size="lg"
-              disabled={locked}
+              onClick={openWebinarSignup}
             >
-              {locked ? 'Locked — unlock above' : 'Apply Now'}
+              Join live class on Zoom
               <ExternalLink className="h-4 w-4" />
             </Button>
           </div>
