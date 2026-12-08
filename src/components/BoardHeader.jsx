@@ -1,16 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Briefcase, ChevronDown, Search, SlidersHorizontal } from 'lucide-react'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import SortMenu from '@/components/SortMenu'
-import { MovingBorder } from '@/components/aceternity/MovingBorder'
-import GlowingEffect from '@/components/aceternity/GlowingEffect'
 import { cn } from '@/lib/utils'
 import { EXPERIENCE_FILTERS, OFFER_TYPE_FILTERS } from '@/data/offers'
 import { FUNNEL_URL } from '@/lib/funnel'
-import { getScrollY, registerSmoothScroll } from '@/lib/smoothScroll'
 
 function Chip({ active, children, onClick, compact }) {
   return (
@@ -77,22 +73,19 @@ export default function BoardHeader({
   }
 
   useEffect(() => {
-    registerSmoothScroll()
     let frame = 0
 
     function onScroll() {
       if (frame) return
       frame = window.requestAnimationFrame(() => {
         frame = 0
-        setCompact(getScrollY() > 28)
+        setCompact(window.scrollY > 28)
       })
     }
 
     onScroll()
-    ScrollTrigger.addEventListener('scroll', onScroll)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
-      ScrollTrigger.removeEventListener('scroll', onScroll)
       window.removeEventListener('scroll', onScroll)
       if (frame) window.cancelAnimationFrame(frame)
     }
@@ -107,10 +100,7 @@ export default function BoardHeader({
     }
 
     measure()
-    const observer = new ResizeObserver(() => {
-      measure()
-      ScrollTrigger.refresh()
-    })
+    const observer = new ResizeObserver(measure)
     observer.observe(node)
     return () => observer.disconnect()
   }, [compact, filtersOpen])
@@ -170,23 +160,17 @@ export default function BoardHeader({
             </div>
 
             <div className="flex shrink-0 items-center gap-2">
-              <MovingBorder
-                as="button"
+              <Button
                 type="button"
-                duration={2600}
-                borderRadius="9999px"
-                containerClassName={cn(
-                  'w-auto transition-[height] duration-300',
-                  compact ? 'h-8' : 'h-9',
-                )}
+                size="sm"
                 className={cn(
-                  'h-full gap-2 bg-[var(--color-gold)] text-[var(--color-night)] hover:bg-[var(--color-accent-2)]',
-                  compact ? 'px-3 text-xs' : 'px-4 text-sm',
+                  'rounded-full transition-[height,padding] duration-300',
+                  compact ? 'h-8 px-3 text-xs' : 'h-9 px-4',
                 )}
                 onClick={() => window.location.assign(FUNNEL_URL)}
               >
                 Apply
-              </MovingBorder>
+              </Button>
               <Button
                 type="button"
                 size="sm"
@@ -221,19 +205,8 @@ export default function BoardHeader({
                 )}
                 aria-hidden="true"
               >
-                {!compact ? (
-                  <GlowingEffect
-                    disabled={false}
-                    glow
-                    proximity={80}
-                    inactiveZone={0.05}
-                    spread={40}
-                    borderWidth={1.2}
-                    movementDuration={1.8}
-                  />
-                ) : null}
-                <div className="absolute -right-16 -top-20 h-44 w-44 rounded-full bg-[var(--color-gold)]/18 blur-3xl" />
-                <div className="absolute -bottom-20 -left-10 h-40 w-40 rounded-full bg-[var(--color-operator)]/50 blur-3xl" />
+                <div className="absolute -right-16 -top-20 h-44 w-44 rounded-full bg-[var(--color-gold)]/14 blur-3xl" />
+                <div className="absolute -bottom-20 -left-10 h-40 w-40 rounded-full bg-[var(--color-operator)]/45 blur-3xl" />
               </div>
               <div className="relative z-10 flex items-center gap-3">
                 <div className="relative min-w-0 flex-1">
