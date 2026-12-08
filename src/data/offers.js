@@ -17,7 +17,7 @@ export const SORT_OPTIONS = [
 ]
 
 /**
- * Demo board — Branden templates rotated across opportunities:
+ * Opportunity board — Branden templates rotated across opportunities:
  * Coaching: retainer + % profit (AI website builder style)
  * App: retainer + bonus on downloads (fitness health tracking style)
  */

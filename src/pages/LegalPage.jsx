@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react'
 import SiteFooter from '@/components/SiteFooter'
 import { Button } from '@/components/ui/button'
 import { legalPages } from '@/data/legalPages'
+import { scrollToTop } from '@/lib/smoothScroll'
 
 export default function LegalPage() {
   const { pathname } = useLocation()
@@ -11,7 +12,7 @@ export default function LegalPage() {
   const page = legalPages[slug]
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' })
+    scrollToTop({ instant: true })
   }, [slug])
 
   if (!page) {

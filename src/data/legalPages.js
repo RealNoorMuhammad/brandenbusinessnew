@@ -7,7 +7,7 @@ export const legalPages = {
       {
         heading: 'Who we are',
         body: [
-          'Brand Operator Academy | The UGC Network (“Brand Operator Academy,” “we,” “us,” or “our”) operates this opportunity board demo and related pages.',
+          'Brand Operator Academy | The UGC Network (“Brand Operator Academy,” “we,” “us,” or “our”) operates this opportunity board and related pages.',
           'This Privacy Policy explains how we collect, use, and share information when you use the board, submit a webinar opt-in, or browse these pages.',
         ],
       },
@@ -15,14 +15,14 @@ export const legalPages = {
         heading: 'Information we collect',
         body: [
           'Information you provide: name, email address, and any notes you submit through the webinar opt-in or apply flows.',
-          'Device and usage data: browser type, pages viewed, approximate location derived from IP, and basic analytics events used to improve the demo experience.',
-          'Local storage: member-access flags stored in your browser so the demo can remember unlock state on this device.',
+          'Device and usage data: browser type, pages viewed, approximate location derived from IP, and basic analytics events used to improve the experience.',
+          'Local storage: member-access flags stored in your browser so we can remember unlock state on this device.',
         ],
       },
       {
         heading: 'How we use information',
         body: [
-          'To operate the opportunity board demo and unlock member-preview features on your device.',
+          'To operate the opportunity board and unlock member-preview features on your device.',
           'To send webinar or program follow-up related to Brand Operator Academy when you opt in.',
           'To improve site performance, security, and content.',
           'We do not sell personal information for money. See our “Do Not Sell or Share My Personal Information” page for California privacy choices.',
@@ -38,7 +38,7 @@ export const legalPages = {
       {
         heading: 'Your choices',
         body: [
-          'You can clear local demo access anytime with Reset access on the board.',
+          'You can clear local member access anytime with Reset access on the board.',
           'You can request access, correction, or deletion of personal information you submitted by contacting us through Brand Operator Academy support channels.',
           'Cookie preferences can be managed on the Cookie Preferences page.',
         ],
@@ -46,7 +46,7 @@ export const legalPages = {
       {
         heading: 'Contact',
         body: [
-          'Questions about this policy: privacy@brandoperator.academy (demo contact).',
+          'Questions about this policy: privacy@brandoperator.academy.',
         ],
       },
     ],
@@ -60,7 +60,7 @@ export const legalPages = {
         heading: 'Agreement',
         body: [
           'By using Brand Operator Academy | The UGC Network opportunity board, you agree to these Terms of Service.',
-          'This site currently includes demo listings for apps and coaching offers. Content may be illustrative and is provided for evaluation and education.',
+          'This site lists app and coaching offer roles for Brand Operators. Content is provided for evaluation, education, and membership access.',
         ],
       },
       {
@@ -68,13 +68,13 @@ export const legalPages = {
         body: [
           'Brand Operator Academy lists app and coaching offer roles for Brand Operators. Full listings and hiring contacts are for members.',
           'We do not guarantee that any role is open, accurate, or will result in employment, contracts, or earnings.',
-          'Compensation figures are examples. Results are not typical and depend on your experience, effort, and market conditions.',
+          'Compensation figures are examples. Your results will vary and depend on your experience, effort, and market conditions.',
         ],
       },
       {
         heading: 'Accounts and access',
         body: [
-          'Public preview shows locked details. Member access in this demo may be granted after webinar opt-in and stored locally in your browser.',
+          'Public preview shows locked details. Member access may be granted after webinar opt-in and stored locally in your browser.',
           'You are responsible for the accuracy of information you submit and for keeping your contact details current.',
         ],
       },
@@ -110,7 +110,7 @@ export const legalPages = {
         heading: 'Programs and webinars',
         body: [
           'Brand Operator Academy may offer free webinars, paid training, or placement-related programs. This Cancellation Policy covers cancellations and refunds for those offerings when applicable.',
-          'This opportunity board demo itself does not charge a membership fee. Unlocking member preview in the demo does not create a paid subscription.',
+          'Browsing the opportunity board itself does not charge a membership fee. Unlocking member preview does not create a paid subscription.',
         ],
       },
       {
@@ -131,7 +131,7 @@ export const legalPages = {
       {
         heading: 'How to cancel',
         body: [
-          'Email support@brandoperator.academy (demo contact) with your full name, purchase email, and order details.',
+          'Email support@brandoperator.academy with your full name, purchase email, and order details.',
           'We will confirm cancellation status and any refund timeline that applies to your purchase.',
         ],
       },
@@ -146,18 +146,18 @@ export const legalPages = {
         heading: 'What we use',
         body: [
           'Essential: required for security, load balancing, and remembering basic site functionality.',
-          'Preferences: remembers demo member-access state in local storage on this device.',
+          'Preferences: remembers member-access state in local storage on this device.',
           'Analytics (optional): helps us understand which pages and listings are useful.',
-          'Marketing (optional): may be used for webinar retargeting if enabled in a live campaign.',
+          'Marketing (optional): may be used for webinar retargeting if enabled in a campaign.',
         ],
       },
       {
         heading: 'Your preferences',
         body: [
           'Essential storage cannot be disabled while using the board.',
-          'You can clear demo access with Reset access on the board header.',
+          'You can clear member access with Reset access on the board header.',
           'You can clear cookies and site data anytime in your browser settings.',
-          'For a live production version, a preference center would let you toggle analytics and marketing cookies independently.',
+          'You can manage analytics and marketing cookies through your browser controls and this Cookie Preferences page.',
         ],
       },
       {
@@ -178,15 +178,15 @@ export const legalPages = {
         heading: 'Your privacy rights',
         body: [
           'If you are a California resident (or resident of another state with similar laws), you may have the right to opt out of the “sale” or “sharing” of personal information as those terms are defined under applicable law (including the CCPA/CPRA).',
-          'Brand Operator Academy does not sell personal information for money. Some advertising or analytics technologies could be considered “sharing” for cross-context behavioral advertising in a live production environment.',
+          'Brand Operator Academy does not sell personal information for money. Some advertising or analytics technologies could be considered “sharing” for cross-context behavioral advertising.',
         ],
       },
       {
         heading: 'How to opt out',
         body: [
-          'Email privacy@brandoperator.academy (demo contact) with the subject line “Do Not Sell or Share” and include your name and the email you used on the site.',
+          'Email privacy@brandoperator.academy with the subject line “Do Not Sell or Share” and include your name and the email you used on the site.',
           'Use Cookie Preferences to limit optional analytics/marketing cookies where available.',
-          'Enable Global Privacy Control (GPC) in a supporting browser; we will treat a valid GPC signal as an opt-out request for sharing for cross-context behavioral advertising when implemented in production.',
+          'Enable Global Privacy Control (GPC) in a supporting browser; we will treat a valid GPC signal as an opt-out request for sharing for cross-context behavioral advertising.',
         ],
       },
       {

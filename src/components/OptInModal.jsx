@@ -74,7 +74,7 @@ export default function OptInModal({ open, onOpenChange, onUnlock }) {
               {submitting ? 'Unlocking…' : 'Save my seat & unlock'}
             </Button>
             <p className="text-center text-[11px] text-[var(--color-muted)]">
-              Demo only — nothing is emailed. Access is stored in this browser.
+              Access is stored in this browser for this device.
             </p>
           </form>
         </motion.div>

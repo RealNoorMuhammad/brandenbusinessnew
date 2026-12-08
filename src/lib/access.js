@@ -22,7 +22,7 @@ export function grantAccess(profile = {}) {
       )
     }
   } catch {
-    // Demo mode — ignore storage failures
+    // Ignore storage failures
   }
 }
 
@@ -31,6 +31,6 @@ export function resetAccess() {
     localStorage.removeItem(ACCESS_KEY)
     localStorage.removeItem('uga-profile')
   } catch {
-    // Demo mode — ignore storage failures
+    // Ignore storage failures
   }
 }

@@ -59,7 +59,7 @@ export default function SortMenu({ value, onChange, className }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute left-0 right-0 z-40 mt-2 min-w-[180px] overflow-hidden rounded-2xl border border-[var(--color-gold)]/20 bg-[var(--color-panel)] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:left-auto sm:right-0"
+            className="absolute left-0 right-0 z-[80] mt-2 min-w-[180px] overflow-hidden rounded-2xl border border-[var(--color-gold)]/20 bg-[var(--color-panel)] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:left-auto sm:right-0"
           >
             {SORT_OPTIONS.map((option) => {
               const active = option.value === value

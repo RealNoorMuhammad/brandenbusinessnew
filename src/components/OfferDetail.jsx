@@ -114,7 +114,7 @@ function WebinarGate({ onUnlock, locked }) {
           {submitting ? 'Saving seat…' : 'Join live class webinar'}
         </Button>
         <p className="text-center text-[11px] text-[var(--color-muted)]">
-          Demo only — seat is saved in this browser.
+          Your seat is saved in this browser.
         </p>
       </form>
     </div>

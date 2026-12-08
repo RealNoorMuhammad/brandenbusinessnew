@@ -1,24 +1,26 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { AnimatePresence } from 'framer-motion'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import gsap from 'gsap'
 import BoardHeader from '@/components/BoardHeader'
 import OfferCard from '@/components/OfferCard'
-import OfferDetail from '@/components/OfferDetail'
 import SiteFooter from '@/components/SiteFooter'
+import { BackgroundBeams } from '@/components/aceternity/BackgroundBeams'
+import { Meteors } from '@/components/aceternity/Meteors'
+import { Spotlight } from '@/components/aceternity/Spotlight'
+import { SpotlightNew } from '@/components/aceternity/SpotlightNew'
+import { TextGenerateEffect } from '@/components/aceternity/TextGenerateEffect'
+import { MovingBorder } from '@/components/aceternity/MovingBorder'
 import { offers } from '@/data/offers'
-import { grantAccess, hasAccess, resetAccess } from '@/lib/access'
 import { offerMatchesQuery } from '@/lib/searchOffers'
 import { Button } from '@/components/ui/button'
+import { FUNNEL_URL } from '@/lib/funnel'
 
 export default function BoardPage() {
   const rootRef = useRef(null)
-  const [unlocked, setUnlocked] = useState(() => hasAccess())
   const [search, setSearch] = useState('')
   const [sort, setSort] = useState('match')
   const [offerTypes, setOfferTypes] = useState([])
   const [experiences, setExperiences] = useState([])
-  const [selected, setSelected] = useState(null)
-  const [detailOpen, setDetailOpen] = useState(false)
 
   const filtered = useMemo(() => {
     let next = offers.filter((offer) => {
@@ -64,61 +66,32 @@ export default function BoardPage() {
           { y: 18, opacity: 0, duration: 0.65, stagger: 0.08 },
           '-=0.35',
         )
+        .from(
+          '.offer-card',
+          { y: 28, opacity: 0, duration: 0.55, stagger: 0.05 },
+          '-=0.3',
+        )
     }, rootRef)
 
     return () => ctx.revert()
   }, [])
 
-  const prevUnlocked = useRef(unlocked)
-
-  useEffect(() => {
-    const justUnlocked = unlocked && !prevUnlocked.current
-    prevUnlocked.current = unlocked
-    if (!justUnlocked) return undefined
-
-    const cards = rootRef.current?.querySelectorAll('.offer-card')
-    if (!cards?.length) return undefined
-
-    gsap.fromTo(
-      cards,
-      { filter: 'blur(8px)' },
-      {
-        filter: 'blur(0px)',
-        duration: 0.7,
-        stagger: 0.03,
-        ease: 'power2.out',
-        clearProps: 'filter',
-      },
-    )
-  }, [unlocked])
-
-  function handleOpen(offer) {
-    setSelected(offer)
-    setDetailOpen(true)
-  }
-
-  function handleUnlock(profile) {
-    grantAccess(profile)
-    setUnlocked(true)
-    setDetailOpen(true)
-  }
-
-  function handleReset() {
-    resetAccess()
-    setUnlocked(false)
-    setDetailOpen(false)
-    setSelected(null)
-  }
-
   return (
     <div
       ref={rootRef}
-      className="relative min-h-dvh board-glow text-[var(--color-cream)]"
+      className="relative min-h-dvh overflow-x-clip board-glow text-[var(--color-cream)]"
     >
       <div className="pointer-events-none absolute inset-0 grid-fade" />
+      <div className="pointer-events-none absolute inset-0 noise-overlay opacity-[0.035]" />
+      <Spotlight className="-top-40 left-0 md:-top-20 md:left-16" fill="#d4af63" />
+      <Spotlight
+        className="-top-10 left-40 hidden md:block md:left-[42%]"
+        fill="#17402f"
+      />
+      <SpotlightNew className="opacity-70" />
+      <BackgroundBeams className="opacity-55" />
 
       <BoardHeader
-        unlocked={unlocked}
         search={search}
         setSearch={setSearch}
         sort={sort}
@@ -129,39 +102,54 @@ export default function BoardPage() {
         setExperiences={setExperiences}
         resultCount={filtered.length}
         totalCount={offers.length}
-        onResetAccess={handleReset}
       />
 
-      <main className="relative mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
-        <section className="board-hero mb-5 flex flex-col gap-4 sm:mb-7 lg:mb-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--color-gold)] sm:text-xs">
-              Opportunity board
-            </p>
-            <h1 className="headline mt-1.5 text-[1.7rem] leading-[1.1] text-[var(--color-cream)] sm:mt-2 sm:text-4xl lg:text-[2.75rem]">
-              Find your next UGC Operator role
-            </h1>
-            <p className="mt-2 hidden max-w-xl text-sm leading-relaxed text-[var(--color-muted)] sm:mt-3 sm:block">
-              Apps & coaching offers for UGC Operators. Click More info to join
-              the live class webinar signup and unlock full details.
-            </p>
+      <main className="relative z-10 mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-10">
+        <section className="board-hero relative mb-8 overflow-hidden sm:mb-10 lg:mb-12">
+          <div className="pointer-events-none absolute inset-x-0 -top-24 h-[420px]">
+            <Meteors number={12} />
           </div>
-          <div className="hidden shrink-0 items-center gap-4 text-xs text-[var(--color-muted)] lg:flex">
-            <p>
-              {filtered.length}{' '}
-              {filtered.length === 1 ? 'offer' : 'offers'}
-              {search.trim() ? (
-                <>
-                  {' '}
-                  for{' '}
-                  <span className="text-[var(--color-cream)]">
-                    '{search.trim()}'
-                  </span>
-                </>
-              ) : null}
+
+          <div className="relative max-w-3xl">
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-[10px] uppercase tracking-[0.22em] text-[var(--color-gold)] sm:text-xs"
+            >
+              Opportunity board
+            </motion.p>
+
+            <h1 className="mt-3">
+              <TextGenerateEffect
+                words="Find your next UGC Operator role"
+                className="headline text-[clamp(1.85rem,6vw,3.35rem)] leading-[1.05]"
+                wordClassName="headline text-[clamp(1.85rem,6vw,3.35rem)] leading-[1.05]"
+                highlightWords={['UGC', 'Operator']}
+                duration={0.4}
+              />
+            </h1>
+
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--color-muted)] sm:text-[15px]">
+              Apps & coaching offers for UGC Operators. Hover any card and hit
+              Apply to join the live class funnel.
             </p>
-            <span className="h-3 w-px bg-[var(--color-cream)]/15" />
-            <p>Demo pay figures · not typical</p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <MovingBorder
+                as="a"
+                href={FUNNEL_URL}
+                duration={2800}
+                borderRadius="9999px"
+                containerClassName="h-11 w-auto"
+                className="h-full gap-2 bg-[var(--color-gold)] px-6 font-semibold text-[var(--color-night)] hover:bg-[var(--color-accent-2)]"
+              >
+                Apply now
+              </MovingBorder>
+              <p className="text-xs text-[var(--color-muted)]">
+                {filtered.length}{' '}
+                {filtered.length === 1 ? 'offer' : 'offers'} live
+              </p>
+            </div>
           </div>
         </section>
 
@@ -176,29 +164,22 @@ export default function BoardPage() {
               </>
             ) : null}
           </p>
-          <p className="hidden sm:block">Demo pay figures · not typical</p>
         </div>
 
         <AnimatePresence mode="popLayout">
           {filtered.length ? (
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 [perspective:1200px]">
               {filtered.map((offer, index) => (
-                <OfferCard
-                  key={offer.id}
-                  offer={offer}
-                  unlocked={unlocked}
-                  index={index}
-                  onOpen={handleOpen}
-                />
+                <OfferCard key={offer.id} offer={offer} index={index} />
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-[var(--color-cream)]/12 bg-[var(--color-cream)] px-6 py-14 text-center text-[var(--color-operator)] shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
+            <div className="relative overflow-hidden rounded-2xl border border-[var(--color-cream)]/12 bg-[var(--color-cream)] px-6 py-14 text-center text-[var(--color-operator)] shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
               <p className="font-display text-2xl font-semibold tracking-tight">
                 No offers match{search.trim() ? ` '${search.trim()}'` : ''}
               </p>
               <p className="mx-auto mt-2 max-w-md text-sm text-[var(--color-operator)]/70">
-                Try operator, editor, fitness, amazon, fba, app, or coaching.
+                Try fitness, amazon, fba, app, or coaching.
               </p>
               <Button
                 type="button"
@@ -214,14 +195,6 @@ export default function BoardPage() {
       </main>
 
       <SiteFooter />
-
-      <OfferDetail
-        offer={selected}
-        open={detailOpen}
-        onOpenChange={setDetailOpen}
-        locked={!unlocked}
-        onUnlock={handleUnlock}
-      />
     </div>
   )
 }
