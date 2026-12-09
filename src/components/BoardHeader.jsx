@@ -6,7 +6,6 @@ import { Input } from '@/components/ui/input'
 import SortMenu from '@/components/SortMenu'
 import { cn } from '@/lib/utils'
 import { EXPERIENCE_FILTERS, OFFER_TYPE_FILTERS } from '@/data/offers'
-import { FUNNEL_URL } from '@/lib/funnel'
 
 function Chip({ active, children, onClick, compact }) {
   return (
@@ -163,20 +162,9 @@ export default function BoardHeader({
               <Button
                 type="button"
                 size="sm"
-                className={cn(
-                  'rounded-full transition-[height,padding] duration-300',
-                  compact ? 'h-8 px-3 text-xs' : 'h-9 px-4',
-                )}
-                onClick={() => window.location.assign(FUNNEL_URL)}
-              >
-                Apply
-              </Button>
-              <Button
-                type="button"
-                size="sm"
                 variant="secondary"
                 className={cn(
-                  'hidden rounded-full sm:inline-flex transition-[height,padding] duration-300',
+                  'rounded-full transition-[height,padding] duration-300',
                   compact ? 'h-8 px-3 text-xs' : 'h-9 px-4',
                 )}
               >
@@ -383,7 +371,7 @@ export default function BoardHeader({
                 compact ? 'max-h-0 opacity-0' : 'max-h-8 opacity-100',
               )}
             >
-              {resultCount} of {totalCount} offers · hover Apply → live class funnel
+              {resultCount} of {totalCount} offers
             </p>
           </div>
         </div>

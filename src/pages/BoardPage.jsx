@@ -6,7 +6,6 @@ import { Spotlight } from '@/components/aceternity/Spotlight'
 import { offers } from '@/data/offers'
 import { offerMatchesQuery } from '@/lib/searchOffers'
 import { Button } from '@/components/ui/button'
-import { FUNNEL_URL } from '@/lib/funnel'
 
 export default function BoardPage() {
   const [search, setSearch] = useState('')
@@ -79,22 +78,14 @@ export default function BoardPage() {
             </h1>
 
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--color-muted)] sm:text-[15px]">
-              Apps & coaching offers for UGC Operators. Tap Apply to join the
-              live class funnel.
+              Apps & coaching offers for UGC Operators. Cover a card to reveal
+              Apply — then go to the live class funnel.
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Button
-                asChild
-                className="h-11 rounded-full px-6 shadow-[0_10px_28px_rgba(212,175,99,0.22)]"
-              >
-                <a href={FUNNEL_URL}>Apply now</a>
-              </Button>
-              <p className="text-xs text-[var(--color-muted)]">
-                {filtered.length}{' '}
-                {filtered.length === 1 ? 'offer' : 'offers'} live
-              </p>
-            </div>
+            <p className="mt-6 text-xs text-[var(--color-muted)]">
+              {filtered.length}{' '}
+              {filtered.length === 1 ? 'offer' : 'offers'} live
+            </p>
           </div>
         </section>
 

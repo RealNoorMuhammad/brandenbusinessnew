@@ -1,13 +1,29 @@
+import { useEffect, useState } from 'react'
 import { Lock } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { matchTone } from '@/data/offers'
 import { goToFunnel } from '@/lib/funnel'
 
 export default function OfferCard({ offer }) {
+  const [covered, setCovered] = useState(false)
+
   const offerInfo =
     offer.offerType === 'Coaching'
       ? `Coaching offer · ${offer.offerName.replace(/ Coaching$/, '')}`
       : `App · ${offer.offerName.replace(/ App$/, '')}`
+
+  useEffect(() => {
+    if (!covered) return undefined
+
+    function onPointerDown(event) {
+      if (!event.target.closest?.(`[data-offer-id="${offer.id}"]`)) {
+        setCovered(false)
+      }
+    }
+
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => document.removeEventListener('pointerdown', onPointerDown)
+  }, [covered, offer.id])
 
   function handleApply(event) {
     event.preventDefault()
@@ -15,8 +31,19 @@ export default function OfferCard({ offer }) {
     goToFunnel()
   }
 
+  function handleCardTap(event) {
+    // Mobile / touch: first tap covers the card with Apply
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      return
+    }
+    if (event.target.closest('button')) return
+    setCovered(true)
+  }
+
   return (
     <div
+      data-offer-id={offer.id}
+      onClick={handleCardTap}
       className={cn(
         'offer-card group relative w-full overflow-hidden rounded-2xl border border-[var(--color-cream)]/12 bg-[linear-gradient(160deg,rgba(19,38,29,0.96),rgba(14,21,18,0.92))] text-left shadow-[0_14px_36px_rgba(0,0,0,0.32)]',
         'sm:transition sm:duration-200 sm:hover:border-[var(--color-gold)]/35 sm:hover:shadow-[0_22px_50px_rgba(212,175,99,0.12)]',
@@ -77,27 +104,23 @@ export default function OfferCard({ offer }) {
 
         <div className="flex items-center justify-between gap-3 border-t border-[var(--color-cream)]/10 pt-3">
           <p className="text-xs text-[var(--color-muted)]">{offer.postedLabel}</p>
-          <span className="hidden text-xs font-medium text-[var(--color-cream)]/50 sm:inline">
-            Hover to apply
-          </span>
         </div>
-
-        {/* Mobile: plain full-width Apply, no overlay animation */}
-        <button
-          type="button"
-          onClick={handleApply}
-          className="flex h-11 w-full items-center justify-center rounded-full bg-[var(--color-gold)] text-sm font-semibold text-[var(--color-night)] sm:hidden"
-        >
-          Apply
-        </button>
       </div>
 
-      {/* Desktop only: hover Apply overlay */}
-      <div className="pointer-events-none absolute inset-0 z-10 hidden items-center justify-center bg-[var(--color-night)]/70 opacity-0 backdrop-blur-[2px] transition duration-200 group-hover:pointer-events-auto group-hover:opacity-100 sm:flex">
+      {/* Apply only when covered: hover (desktop) or tap (mobile) */}
+      <div
+        className={cn(
+          'absolute inset-0 z-10 flex items-center justify-center bg-[var(--color-night)]/70 backdrop-blur-[2px]',
+          covered
+            ? 'pointer-events-auto opacity-100'
+            : 'pointer-events-none opacity-0',
+          'sm:transition sm:duration-200 sm:group-hover:pointer-events-auto sm:group-hover:opacity-100',
+        )}
+      >
         <button
           type="button"
           onClick={handleApply}
-          className="rounded-full bg-[var(--color-gold)] px-8 py-3 text-sm font-semibold tracking-wide text-[var(--color-night)] shadow-[0_12px_40px_rgba(212,175,99,0.35)] hover:bg-[var(--color-accent-2)]"
+          className="rounded-full bg-[var(--color-gold)] px-8 py-3 text-sm font-semibold tracking-wide text-[var(--color-night)] shadow-[0_12px_40px_rgba(212,175,99,0.35)]"
         >
           Apply
         </button>
